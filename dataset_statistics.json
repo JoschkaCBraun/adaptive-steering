@@ -1,0 +1,91 @@
+{
+  "newts": {
+    "dataset": "NEWTS",
+    "total_samples": 3000,
+    "train_samples": 2400,
+    "test_samples": 600,
+    "article_stats": {
+      "mean": 539.154,
+      "variance": 77223.2633717906,
+      "std": 277.89073998928177
+    },
+    "summary_stats": {
+      "mean": 67.80066666666667,
+      "variance": 1509.4147378014895,
+      "std": 38.85118708355627
+    },
+    "compression_ratio": {
+      "mean": 0.15431094767932335,
+      "variance": 0.012048717980026127,
+      "std": 0.10976665240420756
+    },
+    "article_length_range": [
+      103,
+      1890
+    ],
+    "summary_length_range": [
+      19,
+      540
+    ]
+  },
+  "samsum": {
+    "dataset": "SamSum",
+    "total_samples": 16369,
+    "train_samples": 14732,
+    "validation_samples": 818,
+    "test_samples": 819,
+    "dialogue_stats": {
+      "mean": 93.76541022664793,
+      "variance": 5492.847334755029,
+      "std": 74.11374592310814
+    },
+    "summary_stats": {
+      "mean": 20.300751420367767,
+      "variance": 123.91717990942873,
+      "std": 11.131809372668432
+    },
+    "compression_ratio": {
+      "mean": 0.29627382261593926,
+      "variance": 0.03272452069937232,
+      "std": 0.180899200383452
+    },
+    "dialogue_length_range": [
+      1,
+      803
+    ],
+    "summary_length_range": [
+      1,
+      64
+    ]
+  },
+  "arxiv": {
+    "dataset": "ArXiv",
+    "total_samples": 18255,
+    "train_samples": 6085,
+    "validation_samples": 6085,
+    "test_samples": 6085,
+    "article_stats": {
+      "mean": 3352.7924404272803,
+      "variance": 105956.592886862,
+      "std": 325.5097431519708
+    },
+    "abstract_stats": {
+      "mean": 193.76285949055054,
+      "variance": 844.3481110296151,
+      "std": 29.057668712916648
+    },
+    "compression_ratio": {
+      "mean": 0.05809182638817464,
+      "variance": 8.089331333929613e-05,
+      "std": 0.008994071010354328
+    },
+    "article_length_range": [
+      1438,
+      4517
+    ],
+    "abstract_length_range": [
+      109,
+      287
+    ]
+  }
+}
