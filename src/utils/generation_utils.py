@@ -136,3 +136,109 @@ def generate_text_without_steering_vector(
     generated_text = tokenizer.decode(generated_ids.cpu(), skip_special_tokens=True).strip()
 
     return generated_text
+
+def generate_text_with_adaptive_steering(
+    model: AutoModelForCausalLM,
+    tokenizer: AutoTokenizer,
+    prompt: str,
+    steering_vector: SteeringVector,
+    positive_activations: Dict,
+    negative_activations: Dict,
+    threshold: float = 1.0,
+    device: torch.device = torch.device("cpu"),
+    max_new_tokens: int = 256,
+    steering_layer: int = None,
+    use_per_token: bool = False,
+    min_steering_strength: float = 0.0,
+    max_steering_strength: float = 5.0,
+    **generation_kwargs
+) -> str:
+    """
+    Generates text using a model with adaptive steering based on kappa threshold.
+    
+    This function applies steering vectors with dynamically adjusted strength based on
+    the current activation's projection onto the difference-of-means line (kappa).
+    If the activation already exceeds the threshold, no steering is applied.
+    
+    Args:
+        model: The causal language model.
+        tokenizer: The tokenizer associated with the model.
+        prompt: The input text prompt.
+        steering_vector: The SteeringVector object to apply.
+        positive_activations: Dictionary of positive training activations by layer.
+        negative_activations: Dictionary of negative training activations by layer.
+        threshold: Target kappa value to achieve (default: 1.0).
+        device: The torch device (e.g., 'cuda', 'cpu').
+        max_new_tokens: The maximum number of new tokens to generate.
+        steering_layer: The specific layer to apply steering to.
+        use_per_token: Whether to use per-token adaptive steering (default: False).
+        min_steering_strength: Minimum allowed adaptive multiplier (default: 0.0).
+        max_steering_strength: Maximum allowed adaptive multiplier (default: 5.0).
+        **generation_kwargs: Additional keyword arguments passed to model.generate().
+    
+    Returns:
+        The newly generated text string, excluding the input prompt.
+    """
+    
+    from src.utils.adaptive_steering_operators import (
+        create_adaptive_threshold_operator,
+        create_per_token_adaptive_operator
+    )
+    
+    # Validate inputs
+    if steering_layer is None:
+        # Try to infer from steering vector
+        if steering_vector.layer_activations:
+            steering_layer = list(steering_vector.layer_activations.keys())[0]
+        else:
+            raise ValueError("steering_layer must be specified for adaptive steering")
+    
+    # Create the appropriate adaptive operator
+    if use_per_token:
+        operator = create_per_token_adaptive_operator(
+            positive_activations=positive_activations,
+            negative_activations=negative_activations,
+            threshold=threshold,
+            base_multiplier=1.0,
+            layer=steering_layer,
+            min_steering_strength=min_steering_strength,
+            max_steering_strength=max_steering_strength
+        )
+    else:
+        operator = create_adaptive_threshold_operator(
+            positive_activations=positive_activations,
+            negative_activations=negative_activations,
+            threshold=threshold,
+            base_multiplier=1.0,
+            layer=steering_layer,
+            min_steering_strength=min_steering_strength,
+            max_steering_strength=max_steering_strength
+        )
+    
+    # Tokenize input and get length
+    inputs = tokenizer(prompt, return_tensors="pt", truncation=True).to(device)
+    input_ids = inputs.input_ids
+    input_length = input_ids.shape[1]
+    
+    # Prepare generation configuration
+    generation_config = {
+        "max_new_tokens": max_new_tokens,
+        "pad_token_id": tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id,
+        "eos_token_id": tokenizer.eos_token_id,
+        **generation_kwargs
+    }
+    
+    # Apply adaptive steering and generate
+    with steering_vector.apply(model, operator=operator, multiplier=1.0):
+        outputs = model.generate(
+            input_ids=input_ids,
+            attention_mask=inputs.get("attention_mask"),
+            **generation_config
+        )
+    
+    # Extract and decode generated tokens
+    output_ids = outputs[0]
+    generated_ids = output_ids[input_length:]
+    generated_text = tokenizer.decode(generated_ids.cpu(), skip_special_tokens=True).strip()
+    
+    return generated_text

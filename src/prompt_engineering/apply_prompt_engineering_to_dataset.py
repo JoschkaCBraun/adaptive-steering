@@ -60,11 +60,11 @@ def load_dataset(dataset_name: str, num_samples: int, load_test_set: bool) -> Da
     elif dataset_name == "arxiv":
         loader = ArXivDataLoader()
         split = "test" if load_test_set else "train"
-        return loader.load_dataset(split=split, max_samples=num_samples)
+        return loader.load_split(split, max_samples=num_samples)
     elif dataset_name == "samsum":
         loader = SamSumDataLoader()
         split = "test" if load_test_set else "train"
-        return loader.load_dataset(split=split, max_samples=num_samples)
+        return loader.load_split(split, max_samples=num_samples)
     else:
         raise ValueError(f"Unsupported dataset: {dataset_name}")
 

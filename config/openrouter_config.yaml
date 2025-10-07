@@ -1,0 +1,53 @@
+# OpenRouter API Configuration
+# Configuration for generating summaries using OpenRouter API
+
+api:
+  base_url: "https://openrouter.ai/api/v1/chat/completions"
+  timeout: 30  # Request timeout in seconds
+  
+# Model configuration
+# Models are defined in config/model_config.py with their openrouter_name field
+model:
+  default_alias: "llama3_8b"  # Uses meta-llama/llama-3.1-8b-instruct on OpenRouter
+  
+  # Generation parameters
+  temperature: 0.7
+  max_tokens: 150  # Default max tokens for summaries
+  top_p: 0.9
+  
+# Dataset-specific token limits
+dataset_max_tokens:
+  newts: 150
+  arxiv: 300
+  samsum: 50
+
+# Concurrency and rate limiting
+concurrency:
+  max_parallel_requests: 200  # Maximum concurrent API calls
+  rate_limit_per_second: 50   # Max requests per second
+  batch_size: 50               # Process in batches of this size
+
+# Retry configuration
+retry:
+  max_attempts: 3
+  initial_delay: 1.0  # Initial retry delay in seconds
+  max_delay: 10.0     # Maximum retry delay
+  exponential_base: 2 # Exponential backoff multiplier
+  
+# Output configuration
+output:
+  base_dir: "outputs/api_outputs"
+  format: "json"  # Output format
+  
+# Behavior types to generate
+behaviors:
+  enabled:
+    - sentiment
+    - toxicity
+    - readability
+    - topic  # Only for NEWTS dataset
+
+# Optional headers for OpenRouter
+headers:
+  HTTP-Referer: "adaptive-steering-research"
+  X-Title: "Adaptive Steering Evaluation"

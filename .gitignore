@@ -13,6 +13,7 @@
 # datasets folder
 # generally ignore all files in datasets folder
 /datasets/*
+/masters-thesis/
 # Specifically ignore ArXiv full dataset
 /datasets/arXiv/
 /datasets/arXiv_full/
@@ -47,6 +48,12 @@ datasets/topic/topic_vector_training_samples/
 **/topic_vector_training_samples/
 **/data/newts_summaries/
 
+
+# exclude contents of outputs/api_outputs
+!/outputs/api_outputs/
+!/outputs/api_outputs/*
+
+# exclude contents of outputs/app_outputs
 #any pdf files
 **/*.pdf
 
