@@ -1,7 +1,7 @@
-# Beyond Multiple Choice: Evaluating Steering Vectors for Adaptive Free-Form Summarization
+# Beyond Multiple Choice: Evaluating Steering Vectors for Summarization
 
-This repository contains the implementation and experimental results for the paper 
-"Beyond Multiple Choice: Evaluating Steering Vectors for Adaptive Free-Form Summarization".
+This repository contains the implementation and experimental results for the paper
+"Beyond Multiple Choice: Evaluating Steering Vectors for Summarization".
 
 ## Project Structure
 
