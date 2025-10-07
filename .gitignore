@@ -20,6 +20,10 @@
 # However, we want to keep the following datasets:
 !/datasets/NEWTS/
 !/datasets/NEWTS/*
+!/datasets/SamSum/
+!/datasets/SamSum/*
+!/datasets/ArXiv/
+!/datasets/ArXiv/*
 !/datasets/topic/
 !/datasets/topic/*
 !/datasets/random/
