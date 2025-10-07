@@ -12,6 +12,9 @@ The repository is organized as follows:
 ├── config/             # Configuration files for experiments
 ├── data/               # Results from the experiments
 ├── datasets/           # Datasets used in the experiments
+│   ├── NEWTS/          # NEWTS news articles dataset
+│   ├── SamSum/         # SamSum dialogue conversations dataset
+│   ├── ArXiv/          # ArXiv scientific papers dataset
 │   ├── sentiment/      # Sentiment vectors synthetic training data
 │   ├── readability/    # Readability vectors synthetic training data
 │   ├── toxicity/       # Toxicity vectors synthetic training data
@@ -76,16 +79,16 @@ code formatting (`black`), and linting (`ruff`), as specified in `pyproject.toml
 
 ### Summarization Datasets
 The project supports three main summarization datasets:
-- **NEWTS**: News articles (3,000 samples)
-- **SamSum**: Dialogue conversations (16,369 samples, filtered version available)
-- **ArXiv**: Scientific papers (18,255 samples, filtered version available)
+- **NEWTS**: News articles (3,000 samples) - located in `datasets/NEWTS/`
+- **SamSum**: Dialogue conversations (16,369 samples, filtered version available) - located in `datasets/SamSum/`
+- **ArXiv**: Scientific papers (18,255 samples, filtered version available) - located in `datasets/ArXiv/`
 
 ### Synthetic Training Datasets
-The synthetic datasets used for training the steering vectors:
-- Sentiment data: `datasets/sentiment/`
-- Readability data: `datasets/readability/`
-- Toxicity data: `datasets/toxicity/`
-- Topic representations: `datasets/topic/`
+The synthetic datasets used for training the steering vectors are located in the `datasets/` folder:
+- **Sentiment data**: `datasets/sentiment/`
+- **Readability data**: `datasets/readability/`
+- **Toxicity data**: `datasets/toxicity/`
+- **Topic representations**: `datasets/topic/`
 
 ## Usage
 
