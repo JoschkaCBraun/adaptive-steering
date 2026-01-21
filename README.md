@@ -152,4 +152,7 @@ samsum_data = samsum_loader.load_dataset(split="test", max_samples=100)
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+The code in this repository is licensed under the MIT License.
+The datasets provided are licensed under CC BY-NC 4.0.
+Note: This dataset contains derivatives of the SAMSum, NEWTS, and arXiv datasets. Please ensure you comply with the original licenses of these datasets.
+See the [LICENSE](LICENSE) file for details.
